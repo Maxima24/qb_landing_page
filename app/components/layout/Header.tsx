@@ -5,7 +5,7 @@ import { AnimatePresence, motion } from "motion/react";
 import { Menu, X } from "lucide-react";
 import Container from "../ui/Container";
 import Logo from "../ui/Logo";
-import Button from "../ui/Button";
+import ComingSoonButton from "../ui/ComingSoonButton";
 import { navLinks } from "../data/content";
 
 export default function Header() {
@@ -55,12 +55,12 @@ export default function Header() {
         </nav>
 
         <div className="hidden items-center gap-3 lg:flex">
-          <Button href="#app" variant="ghost" size="sm">
+          <ComingSoonButton kind="app" variant="ghost" size="sm">
             Get the app
-          </Button>
-          <Button href="/restaurants" size="sm">
+          </ComingSoonButton>
+          <ComingSoonButton kind="order" size="sm">
             Order now
-          </Button>
+          </ComingSoonButton>
         </div>
 
         {/* Mobile toggle */}
@@ -103,17 +103,23 @@ export default function Header() {
                 </a>
               ))}
               <div className="mt-3 flex flex-col gap-3">
-                <Button href="/restaurants" size="md" className="w-full">
+                <ComingSoonButton
+                  kind="order"
+                  size="md"
+                  className="w-full"
+                  onClick={() => setOpen(false)}
+                >
                   Order now
-                </Button>
-                <Button
-                  href="#app"
+                </ComingSoonButton>
+                <ComingSoonButton
+                  kind="app"
                   variant="outline"
                   size="md"
                   className="w-full"
+                  onClick={() => setOpen(false)}
                 >
                   Get the app
-                </Button>
+                </ComingSoonButton>
               </div>
             </Container>
           </motion.div>

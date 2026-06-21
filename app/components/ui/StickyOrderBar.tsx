@@ -1,14 +1,15 @@
 "use client";
 
-import Link from "next/link";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { useEffect, useState } from "react";
+import { useComingSoon } from "./ComingSoon";
 
 // Mobile-only persistent CTA. Slides up after the user scrolls past the hero
 // so the primary action is always one tap away — a strong conversion lever.
 export default function StickyOrderBar() {
   const [show, setShow] = useState(false);
   const reduce = useReducedMotion();
+  const { openComingSoon } = useComingSoon();
 
   useEffect(() => {
     const onScroll = () => setShow(window.scrollY > 600);
@@ -34,12 +35,13 @@ export default function StickyOrderBar() {
                 Free delivery on your first order
               </p>
             </div>
-            <Link
-              href="/restaurants"
+            <button
+              type="button"
+              onClick={() => openComingSoon("order")}
               className="inline-flex h-12 items-center justify-center rounded-pill bg-brand-dark px-6 text-base font-semibold text-white transition-colors hover:bg-brand"
             >
               Order now
-            </Link>
+            </button>
           </div>
         </motion.div>
       ) : null}

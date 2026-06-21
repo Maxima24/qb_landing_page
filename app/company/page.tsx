@@ -7,6 +7,7 @@ import Container from "../components/ui/Container";
 import SectionHeading from "../components/ui/SectionHeading";
 import IconChip from "../components/ui/IconChip";
 import Button from "../components/ui/Button";
+import ComingSoonButton from "../components/ui/ComingSoonButton";
 
 export const metadata: Metadata = {
   title: "About QuickBite",
@@ -40,9 +41,9 @@ export default function CompanyPage() {
         title="Feeding Nigeria, one fast delivery at a time"
         subtitle="Starting in Ile-Ife, QuickBite connects customers with local food sellers while powering a mixed fleet of riders — built for speed, trust and the realities of the Nigerian market."
       >
-        <Button href="/restaurants" size="lg">
+        <ComingSoonButton kind="order" size="lg">
           Order now
-        </Button>
+        </ComingSoonButton>
         <Button href="/partners" variant="outline" size="lg">
           Partner with us
         </Button>

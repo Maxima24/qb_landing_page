@@ -1,9 +1,9 @@
 import Image from "next/image";
-import Link from "next/link";
 import { Clock, Star } from "lucide-react";
 import Container from "../ui/Container";
 import SectionHeading from "../ui/SectionHeading";
-import Button from "../ui/Button";
+import ComingSoonButton from "../ui/ComingSoonButton";
+import ComingSoonTrigger from "../ui/ComingSoonTrigger";
 import Reveal from "../ui/Reveal";
 import { restaurants } from "../data/content";
 
@@ -18,17 +18,18 @@ export default function PopularRestaurants() {
             title="Trending restaurants"
             subtitle="Verified kitchens loved by thousands of QuickBite customers."
           />
-          <Button href="/restaurants" variant="outline" size="md">
+          <ComingSoonButton kind="order" variant="outline" size="md">
             See all restaurants
-          </Button>
+          </ComingSoonButton>
         </div>
 
         <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {restaurants.map((r, i) => (
             <Reveal key={r.name} delay={(i % 3) * 0.08}>
-              <Link
-                href="/restaurants"
-                className="group block h-full overflow-hidden rounded-card border border-border bg-white shadow-sm transition-all duration-200 hover:-translate-y-1 hover:shadow-card-hover"
+              <ComingSoonTrigger
+                kind="order"
+                ariaLabel={`${r.name} — coming soon`}
+                className="group block h-full w-full overflow-hidden rounded-card border border-border bg-white text-left shadow-sm transition-all duration-200 hover:-translate-y-1 hover:shadow-card-hover"
               >
               <div className="relative aspect-[16/10] w-full overflow-hidden">
                 <Image
@@ -57,7 +58,7 @@ export default function PopularRestaurants() {
                   <span className="text-brand-dark">{r.deliveryFrom}</span>
                 </p>
               </div>
-              </Link>
+              </ComingSoonTrigger>
             </Reveal>
           ))}
         </div>

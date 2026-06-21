@@ -1,8 +1,8 @@
-import Link from "next/link";
 import Container from "../ui/Container";
 import SectionHeading from "../ui/SectionHeading";
 import Reveal from "../ui/Reveal";
 import Marquee from "../ui/Marquee";
+import ComingSoonTrigger from "../ui/ComingSoonTrigger";
 import { categories } from "../data/content";
 
 export default function Categories() {
@@ -35,9 +35,10 @@ export default function Categories() {
         <div className="mt-10 grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-4">
           {categories.map((cat, i) => (
             <Reveal key={cat.name} delay={(i % 4) * 0.06}>
-              <Link
-                href="/restaurants"
-                className="group flex h-full flex-col items-center gap-4 rounded-2xl border border-border bg-white p-6 text-center shadow-soft transition-all duration-200 hover:-translate-y-1 hover:border-brand/40 hover:shadow-card"
+              <ComingSoonTrigger
+                kind="order"
+                ariaLabel={`${cat.name} — coming soon`}
+                className="group flex h-full w-full flex-col items-center gap-4 rounded-2xl border border-border bg-white p-6 text-center shadow-soft transition-all duration-200 hover:-translate-y-1 hover:border-brand/40 hover:shadow-card"
               >
                 <span
                   className="flex h-16 w-16 items-center justify-center rounded-2xl text-brand-dark transition-transform duration-200 group-hover:scale-110 group-hover:rotate-3"
@@ -49,7 +50,7 @@ export default function Categories() {
                 <span className="text-base font-semibold text-navy">
                   {cat.name}
                 </span>
-              </Link>
+              </ComingSoonTrigger>
             </Reveal>
           ))}
         </div>

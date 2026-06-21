@@ -2,6 +2,7 @@ import { MapPin, Search, Bike, CookingPot, CupSoda, type LucideIcon } from "luci
 import Container from "../ui/Container";
 import Reveal from "../ui/Reveal";
 import IconChip from "../ui/IconChip";
+import ComingSoonTrigger from "../ui/ComingSoonTrigger";
 import { appFeatures } from "../data/content";
 
 function StoreBadge({
@@ -10,10 +11,10 @@ function StoreBadge({
   store: "apple" | "google";
 }) {
   return (
-    <a
-      href="#"
+    <ComingSoonTrigger
+      kind="app"
       className="inline-flex items-center gap-3 rounded-card bg-navy px-5 py-3 text-white transition-colors hover:bg-navy-light"
-      aria-label={store === "apple" ? "Download on the App Store" : "Get it on Google Play"}
+      ariaLabel={store === "apple" ? "Download on the App Store" : "Get it on Google Play"}
     >
       <span aria-hidden="true">
         {store === "apple" ? (
@@ -34,7 +35,7 @@ function StoreBadge({
           {store === "apple" ? "App Store" : "Google Play"}
         </span>
       </span>
-    </a>
+    </ComingSoonTrigger>
   );
 }
 

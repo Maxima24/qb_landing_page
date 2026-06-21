@@ -1,6 +1,6 @@
 import { UtensilsCrossed } from "lucide-react";
 import Container from "../ui/Container";
-import Button from "../ui/Button";
+import ComingSoonButton from "../ui/ComingSoonButton";
 import Reveal from "../ui/Reveal";
 
 export default function FinalCTA() {
@@ -31,12 +31,12 @@ export default function FinalCTA() {
               riders growing with QuickBite.
             </p>
             <div className="mt-9 flex flex-col items-center justify-center gap-4 sm:flex-row">
-              <Button href="/restaurants" variant="white" size="lg">
+              <ComingSoonButton kind="order" variant="white" size="lg">
                 Order now
-              </Button>
-              <Button href="#app" variant="dark" size="lg">
+              </ComingSoonButton>
+              <ComingSoonButton kind="app" variant="dark" size="lg">
                 Get the app
-              </Button>
+              </ComingSoonButton>
             </div>
           </Reveal>
         </div>

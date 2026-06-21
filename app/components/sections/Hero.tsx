@@ -7,9 +7,11 @@ import { Bike, MapPin, Star, ArrowRight } from "lucide-react";
 import Container from "../ui/Container";
 import Button from "../ui/Button";
 import AvatarStack from "../ui/AvatarStack";
+import { useComingSoon } from "../ui/ComingSoon";
 
 export default function Hero() {
   const reduce = useReducedMotion();
+  const { openComingSoon } = useComingSoon();
 
   // Staggered entrance for the copy column
   const container: Variants = {
@@ -83,6 +85,10 @@ export default function Hero() {
           <motion.form
             variants={item}
             action="/restaurants"
+            onSubmit={(e) => {
+              e.preventDefault();
+              openComingSoon("order");
+            }}
             className="mt-8 flex flex-col gap-3 rounded-card bg-white p-2 shadow-card sm:flex-row sm:items-center"
           >
             <label className="flex flex-1 items-center gap-3 px-3">
